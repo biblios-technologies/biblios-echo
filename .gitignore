@@ -1,0 +1,25 @@
+env/
+backend/temp_audio/
+backend/__pycache__/
+backend/services/__pycache__/
+backend/models/__pycache__/
+backend/routers/__pycache__/
+backend/core/__pycache__/
+
+# Python
+*/__pycache__/
+*.pyc
+.env
+*.bin
+
+
+# Node / Next.js
+node_modules/
+.next/
+.env.local
+
+# Mac files
+.DS_Store
+
+# Logs
+*.log
