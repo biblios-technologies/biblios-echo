@@ -25,7 +25,22 @@ At startup and every five minutes, the watcher requests up to 10 recent entries 
 
 The church's publishing workflow should also place its **original recording** in a storage location it controls and associate it with the video ID. Name each file `VIDEO_ID.mp3`, `.m4a`, `.wav`, `.mp4`, `.mov`, or `.webm` (replace `VIDEO_ID` with the actual ID). Write to a temporary filename first, then rename the completed file to the matching name so the watcher never reads a partial file. Once both pieces are present, Echo can queue that original for processing. If only the video ID is present, leave the job waiting for the original instead of reporting a completed import. The church's rights to its recording do not substitute for YouTube's prior approval to download from its API service; see [YouTube's developer policies](https://developers.google.com/youtube/terms/developer-policies/). Nothing in the local setup requires a YouTube credential or downloads an arbitrary watch URL.
 
-Before opening access outside localhost:
+## Recommended production stack
+
+This is a deployment recommendation, not code or infrastructure this prototype has shipped. The current version serves the browser UI and API with Python, stores jobs and the search index in local SQLite, and runs processing in the same local process. It doesn't require Vercel, Railway, or Supabase to run locally.
+
+| Component | Recommended tool | What it does |
+| --- | --- | --- |
+| Web frontend | [Vercel](https://vercel.com/docs/deployments) | Hosts the public search and Staff Studio pages. Route API requests to the Python service; don't run sermon transcription in a web request. |
+| API and background worker | [Railway services](https://docs.railway.com/build-deploy), or a comparable container host | A Python API handles search and job status. A separate long-running worker takes queued jobs, runs FFmpeg and Whisper, chunks transcripts, generates embeddings, and writes the index. |
+| Database and vector search | [Supabase Postgres + pgvector](https://supabase.com/docs/guides/ai/vector-columns) | Stores sermon metadata, passage text, timestamps, source video references, and embedding vectors. pgvector stores and searches vectors; a consistently versioned model generates them. |
+| Accounts, files, and processing queue | [Supabase Auth](https://supabase.com/docs/guides/auth), [Storage](https://supabase.com/docs/guides/storage), and [Queues](https://supabase.com/docs/guides/queues), or equivalents | Use individual staff accounts, a private object bucket for authorized originals, and a durable queue with retries. Staff uploads go directly to private storage using an authorized upload flow. The API enqueues a storage reference, not a media file. |
+| Optional publication detection | [YouTube Data API](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list) | Watches a church-approved uploads playlist for metadata; matches video IDs to church-provided originals. The watcher does not download audiovisual content from YouTube. |
+
+**Typical job:** Staff upload an authorized original → API records the job → worker transcribes, embeds, and indexes → search retrieves timestamped passages. If YouTube discovery is enabled, the worker still needs the corresponding church-supplied original.
+
+### Before a church pilot
+
 
 - Use individual staff accounts with role checks; keep the public search route read-only.
 - Replace the single-process prototype worker with a durable queue, retries, idempotent indexing, and a way to remove a sermon from both search and storage.

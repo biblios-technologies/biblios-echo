@@ -10,7 +10,7 @@ A sermon might be titled *Week Four*, but what stayed with you was a point about
 
 ## Screenshots
 
-The search homepage, Staff Studio, and system overview share the green-and-cream palette and sans-serif typography of [Biblios Bible](https://www.bibliosbible.com/). The screenshots show the running prototype with fictional content, not an official church integration.
+These screenshots show an illustrative **2819 Echo** concept styled after the look of 2819 Church. The prototype uses fictional sermons and is not affiliated with, endorsed by, or connected to 2819 Church.
 
 | Sermon search | Staff Studio |
 | --- | --- |
@@ -55,3 +55,9 @@ The church name comes from environment settings. To adapt the visual style, edit
 Run the offline regressions with `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s backend/tests`. The older Next.js and FastAPI files remain for reference; this prototype uses the entry point above.
 
 See the [backend setup and rollout guide](docs/BACKEND.md) for real audio processing, semantic embeddings, and optional YouTube channel discovery.
+
+## What you'd need to host it
+
+**Run it locally:** Python and SQLite are enough for the sample library and basic word-based vector search. For real recordings, add FFmpeg, whisper.cpp, and a Whisper model. Add Sentence Transformers if you want learned semantic embeddings.
+
+**Pilot it with a church:** The proposed setup is [Vercel](https://vercel.com/docs/deployments) for the search and Staff Studio pages, a Python API and long-running media worker on a host such as [Railway](https://docs.railway.com/build-deploy), and [Supabase Postgres with pgvector](https://supabase.com/docs/guides/ai/vector-columns) for embeddings, transcript passages, timestamps, and source references. The pilot also needs staff accounts, private media storage, and a durable job queue. This hosted setup isn't implemented or deployed in this prototype. See the [production stack breakdown](docs/BACKEND.md#recommended-production-stack).
