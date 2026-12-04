@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Find the sermon and the moment. Search the words inside the message.">
+<title>2819 Echo</title>
+<link rel="stylesheet" href="/assets/echo.css">
+<script src="/assets/echo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="wordmark" href="/" aria-label="Echo home">
+      <svg aria-hidden="true" viewBox="0 0 40 40" width="39" height="39" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" opacity=".35"/><path d="M9 20h3l2.5-6 4 13L22 11l3 13 2-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="brand">2819 Echo</span>
+    </a>
+    <button type="button" class="staff-link" id="open-studio">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      Staff studio
+    </button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="heading">
+    <div class="signal" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="signal-dot"></span> THE SERMON LIBRARY</p>
+      <h1 id="heading">Find the words<br>that <em>stayed with you.</em></h1>
+      <p class="lede">A verse, a question, a line you almost remember. Search inside the message and jump straight to the moment.</p>
+      <form id="search-form" class="search-form" role="search">
+        <label class="sr-only" for="query">Search sermons</label>
+        <svg class="search-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+        <input type="search" id="query" name="query" placeholder="A topic, a verse, or something you heard…" maxlength="300" required>
+        <button class="primary" type="submit" id="search-button">Search <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="examples" aria-label="Try an example search">
+        <span>TRY</span>
+        <button type="button" data-query="How do I forgive someone?">Forgiveness</button>
+        <button type="button" data-query="Romans 5:1–5">Romans 5:1–5</button>
+        <button type="button" data-query="faith in a difficult season">Faith in a hard season</button>
+      </div>
+      <p class="sandbox" id="sandbox" hidden>Illustrative demo · No affiliation or real sermons implied.</p>
+    </div>
+  </section>
+  <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+    <div class="catalog-head">
+      <div><p class="eyebrow"><span id="catalog-label">LISTEN MORE CLOSELY</span></p><h2 id="catalog-heading">The moment, not just the title.</h2></div>
+      <p id="search-state" role="status"></p>
+    </div>
+    <div id="answer" class="answer" hidden></div>
+    <div id="results" class="results"></div>
+    <div id="how" class="how">
+      <article><span>01 / ASK</span><h3>Say it your way.</h3><p>Search with a Bible reference, a subject, or a question in your own words.</p></article>
+      <article><span>02 / FIND</span><h3>Read the excerpt.</h3><p>See the relevant words alongside the sermon title and speaker.</p></article>
+      <article><span>03 / LISTEN</span><h3>Go to the moment.</h3><p>When a video is linked, open it at the matching time in the message.</p></article>
+    </div>
+  </section>
+</main>
+<footer><span id="footer-brand">2819 Echo</span><span>Powered by Biblios Echo · Branded for each church</span></footer>
+<dialog id="studio" aria-labelledby="studio-title">
+  <div class="studio-head">
+    <div><p class="eyebrow"><span class="signal-dot"></span> ECHO STUDIO</p><h2 id="studio-title">Staff studio</h2></div>
+    <form method="dialog"><button class="close" aria-label="Close staff studio">×</button></form>
+  </div>
+  <div class="studio-body">
+    <p id="studio-message" role="status" aria-live="polite"></p>
+    <form id="login" hidden>
+      <p>Sign in to add a sermon and follow its progress.</p>
+      <label for="password">Staff password</label>
+      <div class="inline"><input type="password" id="password" name="password" autocomplete="current-password" required><button class="primary" type="submit">Sign in</button></div>
+    </form>
+    <div id="workspace" hidden>
+      <div class="workspace-nav"><h3>Import a sermon</h3><button class="quiet" type="button" id="logout">Sign out</button></div>
+      <p>Upload media your church is authorized to use. An optional YouTube watch link lets listeners open the original message at the right time.</p>
+      <form id="import">
+        <div class="fields">
+          <label>Sermon title<input name="title" maxlength="160" required></label>
+          <label>Speaker<input name="speaker" maxlength="100"></label>
+        </div>
+        <label>YouTube watch link <small>(optional)</small><input type="url" name="source_url" placeholder="https://www.youtube.com/watch?v=…"></label>
+        <label>Audio or video <small>(up to 64 MiB)</small><input type="file" name="media" accept=".m4a,.mp3,.mp4,.wav,.webm,.mov" required></label>
+        <div class="studio-actions"><button class="primary" type="submit">Start processing</button><button class="quiet" type="button" id="demo-job" hidden>Try a sample import</button></div>
+      </form>
+      <div class="pipeline">
+        <h3>Processing queue</h3>
+        <p class="steps">Ingest <span>→</span> Transcribe <span>→</span> Chunk <span>→</span> Embed <span>→</span> Index</p>
+        <p id="jobs-state" role="status"></p>
+        <ul id="jobs"></ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

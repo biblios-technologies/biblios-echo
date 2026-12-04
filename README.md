@@ -1,0 +1,57 @@
+# Biblios Echo
+
+**Find the part of a sermon you remember, even when you can't remember its title.**
+
+A sermon might be titled *Week Four*, but what stayed with you was a point about forgiving someone who never apologized. On YouTube, that idea may not be visible in the title or description. Echo searches the words spoken inside a church's sermon library, shows a matching excerpt, and lets listeners jump to the moment in the recording when a source link is available.
+
+**2819 Echo** is the sample search page for **Biblios Echo**. The visible title and church name are configurable; the 2819 example uses fictional sermon material and is not an official 2819 Church integration.
+
+![Echo pipeline: staff upload an authorized recording, the worker transcribes it with timestamps, chunks and embeds the transcript, and search retrieves excerpt and video time. The optional YouTube channel connection supplies metadata, not the recording.](docs/echo-pipeline.svg)
+
+## Screenshots
+
+The demo borrows the [high-contrast monochrome direction of 2819's site](https://2819church.org/visit) without using its logo, photos, or sermon recordings. Both screenshots are from the running prototype with fictional content.
+
+| Sermon search | Staff Studio |
+| --- | --- |
+| [![2819 Echo homepage with a Scripture search result](docs/screenshots/homepage.png)](docs/screenshots/homepage.png) | [![2819 Echo Staff Studio showing the sermon import form and processing history](docs/screenshots/staff-studio.png)](docs/screenshots/staff-studio.png) |
+
+## Try it locally
+
+From the root of this repository, with Python 3 installed:
+
+```sh
+python3 backend/echo.py
+```
+
+Open <http://127.0.0.1:8765>. Search by a topic, a Scripture reference, or a phrase, or pick an example on the search page. The starter library uses fictional sermons, so you can try search without a church account, API key, or downloaded recording.
+
+To try the staff view, stop the server, choose a local password of at least 10 characters, and restart it:
+
+```sh
+export ECHO_ADMIN_PASSWORD='replace-with-a-local-password'
+python3 backend/echo.py
+```
+
+Open **Staff studio** and use the password you set. Run a sample import to see how a recording moves through the job stages. A recording is searchable only once its index is ready. The sample import is a fixture, not a live Whisper or YouTube run.
+
+## How search works
+
+1. **Ingest.** Staff upload an authorized recording and can include its YouTube watch URL so listeners have a place to play the original.
+2. **Transcribe.** FFmpeg prepares the audio, then Whisper extracts timestamped speech.
+3. **Index.** Echo splits the transcript into short passages, keeps their start times, and creates searchable vectors.
+4. **Retrieve.** Echo compares the search query with the indexed passages and returns sermon titles, matching excerpts, and source timestamps. The excerpt is the evidence; it isn't an AI-written recap.
+
+This is the retrieval side of RAG (retrieval-augmented generation). If a generated answer is added, it should use only retrieved excerpts, cite the sermon and timestamp, and decline to answer if the library doesn't support the answer.
+
+## Customize for another church
+
+```sh
+ECHO_BRAND="Broward Echo" ECHO_CHURCH="Broward Church" python3 backend/echo.py
+```
+
+The church name comes from environment settings. To adapt the visual style, edit the palette tokens (such as `--ink`, `--cream`, and `--accent`) and type stacks in [echo.css](backend/echo_web/echo.css). Branding changes the presentation, not the data permissions. Use a separate deployment and database per church unless tenant isolation has been implemented and verified.
+
+Run the offline regressions with `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s backend/tests`. The older Next.js and FastAPI files remain for reference; this prototype uses the entry point above.
+
+See the [backend setup and rollout guide](docs/BACKEND.md) for real audio processing, semantic embeddings, and optional YouTube channel discovery.
