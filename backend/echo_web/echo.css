@@ -117,3 +117,47 @@ dialog::backdrop{background:#000a}
 @media(min-width:1000px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}.results .card:only-child{grid-column:1/-1;max-width:780px;width:100%}}
 @media(max-width:650px){.hero-inner{padding-block:50px 47px}.signal{inset:0 -90% -60px 36%;opacity:.34}h1{margin-bottom:17px}.catalog{padding-bottom:45px}.how article,.card{padding:15px}.studio-head,.studio-body{padding:14px}}
 @media(min-width:1000px){.hero h1{font-size:clamp(4.2rem,6.45vw,5.8rem)}}
+
+/* Biblios public page. Studio intentionally retains the monochrome church concept. */
+:is(.top,main,footer){
+  --public-paper:#fcfaf4;--public-surface:#fffef9;--public-soft:#eef2e5;
+  --public-olive:#848c71;--public-sprout:#6cc75b;--public-forest:#35482e;
+  --public-type:#222b20;--public-muted:#535c4b;--public-line:#d5dbc8;
+  --public-sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color-scheme:light;background:var(--public-paper);color:var(--public-type);font-family:var(--public-sans);
+}
+body{background:#fcfaf4}
+:is(.top,main,footer) :focus-visible{outline-color:var(--public-forest)}
+.top,footer{border-color:var(--public-line)}
+.top .wordmark{letter-spacing:-.045em;text-transform:none;font-size:1.2rem}
+.top .wordmark svg{color:var(--public-forest)}
+.top .staff-link{color:var(--public-forest);border-color:var(--public-line);border-radius:999px;background:var(--public-surface)}
+.top .staff-link:hover{border-color:var(--public-olive)}
+main .hero{background:radial-gradient(ellipse at 100% 1%,#e4edda 0,transparent 69%),var(--public-paper);border-color:var(--public-line)}
+main .hero-inner{padding-block:65px 48px}
+main .signal{--line:#879779;opacity:.55;inset:-10px -64% -58px 47%}
+main .eyebrow{color:var(--public-forest);letter-spacing:.16em}
+main .signal-dot{background:var(--public-sprout);box-shadow:0 0 0 3px #6cc75b28}
+main :is(h1,h2,h3){font-family:var(--public-sans)}
+main .hero h1{font-size:clamp(2.75rem,7vw,6rem);letter-spacing:-.078em;line-height:.98;text-transform:none;font-weight:750;margin-bottom:20px}
+main .hero h1 em{color:var(--public-forest);font-weight:780}
+main .lede{color:var(--public-muted)}
+main .search-form{background:var(--public-surface);border-color:var(--public-line);border-radius:13px;box-shadow:0 15px 35px #34492c14}
+main .search-form:focus-within{border-color:var(--public-forest)}
+main .search-form input,main .search-icon{color:var(--public-forest)}
+main .primary{color:#fffef9;background:var(--public-forest);border-color:var(--public-forest);border-radius:8px}
+main .primary:hover{background:#283c25}
+main .examples,main .sandbox,main #search-state{color:var(--public-muted)}
+main .examples button{color:var(--public-forest);background:var(--public-soft);border-color:var(--public-line);border-radius:99px}
+main .examples button:hover{border-color:var(--public-olive)}
+main .catalog{padding-top:32px;padding-bottom:42px}
+main .catalog h2{font-weight:760;letter-spacing:-.055em}
+main :is(.how article,.card,.answer){background:var(--public-surface);border-color:var(--public-line);border-radius:12px}
+main :is(.how span,.rank,.stamp){color:var(--public-forest)}
+main .stamp{border-radius:99px;background:var(--public-soft);padding:4px 8px;letter-spacing:.035em}
+main :is(.how p,.card p,.source-muted){color:var(--public-muted)}
+main .card blockquote{color:var(--public-type);border-color:var(--public-olive)}
+main .card a{color:var(--public-forest)}
+footer{color:var(--public-muted)}
+footer span:first-child{color:var(--public-type);font-weight:730}
+@media(max-width:650px){main .hero-inner{padding-block:56px 44px}main .signal{inset:0 -90% -60px 36%;opacity:.37}}

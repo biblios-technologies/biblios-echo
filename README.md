@@ -10,7 +10,7 @@ A sermon might be titled *Week Four*, but what stayed with you was a point about
 
 ## Screenshots
 
-The demo borrows the [high-contrast monochrome direction of 2819's site](https://2819church.org/visit) without using its logo, photos, or sermon recordings. Both screenshots are from the running prototype with fictional content.
+The search homepage takes its visual cues from [Biblios Bible](https://www.bibliosbible.com/), with a green and cream palette and sans-serif type. Staff Studio keeps the [2819-inspired monochrome treatment](https://2819church.org/visit). Both screenshots are from the running prototype with fictional content, not an official church integration.
 
 | Sermon search | Staff Studio |
 | --- | --- |
@@ -50,7 +50,7 @@ This is the retrieval side of RAG (retrieval-augmented generation). If a generat
 ECHO_BRAND="Broward Echo" ECHO_CHURCH="Broward Church" python3 backend/echo.py
 ```
 
-The church name comes from environment settings. To adapt the visual style, edit the palette tokens (such as `--ink`, `--cream`, and `--accent`) and type stacks in [echo.css](backend/echo_web/echo.css). Branding changes the presentation, not the data permissions. Use a separate deployment and database per church unless tenant isolation has been implemented and verified.
+The church name comes from environment settings. To adapt the visual style, edit the homepage palette tokens (such as `--public-paper`, `--public-forest`, and `--public-sprout`) and `--public-sans` type stack in [echo.css](backend/echo_web/echo.css). Branding changes the presentation, not the data permissions. Use a separate deployment and database per church unless tenant isolation has been implemented and verified.
 
 Run the offline regressions with `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s backend/tests`. The older Next.js and FastAPI files remain for reference; this prototype uses the entry point above.
 
