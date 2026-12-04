@@ -118,8 +118,8 @@ dialog::backdrop{background:#000a}
 @media(max-width:650px){.hero-inner{padding-block:50px 47px}.signal{inset:0 -90% -60px 36%;opacity:.34}h1{margin-bottom:17px}.catalog{padding-bottom:45px}.how article,.card{padding:15px}.studio-head,.studio-body{padding:14px}}
 @media(min-width:1000px){.hero h1{font-size:clamp(4.2rem,6.45vw,5.8rem)}}
 
-/* Biblios public page. Studio intentionally retains the monochrome church concept. */
-:is(.top,main,footer){
+/* Shared Biblios palette, used by the search page and Staff Studio. */
+:is(.top,main,footer,#studio){
   --public-paper:#fcfaf4;--public-surface:#fffef9;--public-soft:#eef2e5;
   --public-olive:#848c71;--public-sprout:#6cc75b;--public-forest:#35482e;
   --public-type:#222b20;--public-muted:#535c4b;--public-line:#d5dbc8;
@@ -127,7 +127,7 @@ dialog::backdrop{background:#000a}
   color-scheme:light;background:var(--public-paper);color:var(--public-type);font-family:var(--public-sans);
 }
 body{background:#fcfaf4}
-:is(.top,main,footer) :focus-visible{outline-color:var(--public-forest)}
+:is(.top,main,footer,#studio) :focus-visible{outline-color:var(--public-forest)}
 .top,footer{border-color:var(--public-line)}
 .top .wordmark{letter-spacing:-.045em;text-transform:none;font-size:1.2rem}
 .top .wordmark svg{color:var(--public-forest)}
@@ -161,3 +161,24 @@ main .card a{color:var(--public-forest)}
 footer{color:var(--public-muted)}
 footer span:first-child{color:var(--public-type);font-weight:730}
 @media(max-width:650px){main .hero-inner{padding-block:56px 44px}main .signal{inset:0 -90% -60px 36%;opacity:.37}}
+
+#studio{border:1px solid var(--public-line);border-radius:16px;box-shadow:0 25px 95px #26342148}
+#studio::backdrop{background:#26342157;backdrop-filter:blur(3px)}
+#studio .studio-head{background:linear-gradient(110deg,var(--public-soft),var(--public-paper));border-color:var(--public-line)}
+#studio :is(h2,h3){font-family:var(--public-sans)}
+#studio .eyebrow{color:var(--public-forest)}
+#studio .signal-dot{background:var(--public-sprout);box-shadow:0 0 0 3px #6cc75b28}
+#studio :is(.close,.quiet){background:var(--public-surface);color:var(--public-forest);border-color:var(--public-line);border-radius:8px}
+#studio :is(.close,.quiet):hover{border-color:var(--public-olive)}
+#studio input{background:var(--public-surface);color:var(--public-type);border-color:#aab49c;border-radius:8px}
+#studio input::file-selector-button{border:1px solid var(--public-line);border-radius:5px;color:var(--public-forest);background:var(--public-soft);padding:4px 8px;margin-right:8px}
+#studio input::placeholder,#studio :is(p,small){color:var(--public-muted)}
+#studio .primary{background:var(--public-forest);color:var(--public-surface);border-color:var(--public-forest);border-radius:8px}
+#studio .primary:hover{background:#283c25}
+#studio .studio-body #studio-message:not(:empty){color:var(--public-forest);background:var(--public-soft);border-left-color:var(--public-olive);border-radius:0 7px 7px 0}
+#studio .pipeline{border-color:var(--public-line)}
+#studio .steps,#studio .steps span{color:var(--public-forest)}
+#studio .job{background:var(--public-surface);border-color:var(--public-line);border-radius:8px}
+#studio .job-state{background:var(--public-soft);color:var(--public-forest);border-radius:999px;padding-inline:8px}
+#studio .job-state[data-state="failed"]{background:#f8e8e1;color:#743a2d;text-decoration:none}
+#studio progress{accent-color:var(--public-forest)}

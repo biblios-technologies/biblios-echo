@@ -1,40 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="575" viewBox="0 0 1100 575" role="img" aria-labelledby="title desc">
-  <title id="title">Biblios Echo: from sermon recordings to searchable moments</title>
-  <desc id="desc">Staff upload an authorized original recording, or a channel watcher matches a YouTube video ID to the church-held original. Echo prepares audio, transcribes speech with timestamps, chunks and embeds the transcript, and indexes the excerpts. Listener queries are embedded with the same model. Retrieval returns a relevant sermon, matching excerpt, and timestamped source link. A cited answer is optional future work.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="684" viewBox="0 0 1240 684" role="img" aria-labelledby="title desc">
+  <title id="title">Biblios Echo | Sermon system overview</title>
+  <desc id="desc">Staff upload an authorized original recording, or an optional channel watcher matches a YouTube video ID to the original supplied by the church. Echo prepares audio, transcribes with timestamps, chunks and embeds the transcript, and indexes the excerpts. Search encodes the query with the same model and returns a sermon, matching passage, and timestamped source link when available. Generating a cited answer is not part of this version.</desc>
   <defs>
-    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#708979"/></marker>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#848c71"/></marker>
     <style>
-      text{font-family:Arial,Helvetica,sans-serif;fill:#172b26}
-      .kicker{font-size:11px;font-weight:700;letter-spacing:2.2px;fill:#57695c}
-      .headline{font-family:Georgia,serif;font-size:35px}
-      .sub{font-size:14px;fill:#465a4e}
-      .heading{font-size:16px;font-weight:700}
-      .detail{font-size:12px;fill:#42594b}
-      .badge{font-size:10px;font-weight:700;letter-spacing:1.1px;fill:#23684d}
-      .card{fill:#fffdf8;stroke:#d1ddd1}
-      .path{fill:none;stroke:#708979;stroke-width:1.6;marker-end:url(#arrow)}
+      text{font-family:Arial,Helvetica,sans-serif;fill:#222b20}
+      .brand{font-size:14px;font-weight:700;letter-spacing:1.8px;fill:#35482e}
+      .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.65px;fill:#35482e}
+      .headline{font-size:42px;font-weight:700;letter-spacing:-1.6px}
+      .sub{font-size:16px;fill:#35482e}
+      .step{font-size:18px;font-weight:700}
+      .body{font-size:14px;fill:#35482e}
+      .meta{font-size:10.8px;font-weight:700;letter-spacing:.85px;fill:#35482e}
+      .card{fill:#fffef9;stroke:#d5dbc8}
+      .path{fill:none;stroke:#848c71;stroke-width:1.55;marker-end:url(#arrow)}
     </style>
   </defs>
-  <rect x="1" y="1" width="1098" height="573" rx="25" fill="#f7f7f0" stroke="#dce3d8"/>
-  <text x="35" y="40" class="kicker">BIBLIOS ECHO   /   SYSTEM OVERVIEW</text>
-  <text x="35" y="83" class="headline">From a sermon recording to the words you remember.</text>
-  <text x="35" y="109" class="sub">Two flows: build the library, then search inside it.</text>
-  <rect x="35" y="135" width="1030" height="78" rx="14" fill="#eaf2e9" stroke="#d1ddd1"/>
-  <text x="54" y="158" class="badge">YOUTUBE PUBLICATION   ·   OPTIONAL CHANNEL WATCHER</text>
-  <text x="54" y="180" class="detail">Read new video IDs from the approved uploads playlist and match each ID to the church’s original media file.</text>
-  <text x="54" y="198" class="detail">Video ID and watch URL come from YouTube. Audio and video files come from the church, not YouTube.</text>
-  <path d="M195 213V247" class="path"/>
-  <text x="35" y="241" class="kicker">01   BUILD THE LIBRARY</text>
-  <g transform="translate(35,252)"><rect class="card" width="186" height="106" rx="12"/><text x="14" y="27" class="heading">Intake</text><text x="14" y="50" class="detail">Staff upload or</text><text x="14" y="67" class="detail">approved inbox</text><text x="14" y="90" class="badge">FILE + METADATA</text></g><path d="M221 305H242" class="path"/>
-<g transform="translate(246,252)"><rect class="card" width="186" height="106" rx="12"/><text x="14" y="27" class="heading">Transcribe</text><text x="14" y="50" class="detail">FFmpeg prepares audio.</text><text x="14" y="67" class="detail">Whisper marks the speech.</text><text x="14" y="90" class="badge">TIMED TRANSCRIPT</text></g><path d="M432 305H453" class="path"/>
-<g transform="translate(457,252)"><rect class="card" width="186" height="106" rx="12"/><text x="14" y="27" class="heading">Chunk</text><text x="14" y="50" class="detail">Keep short excerpts</text><text x="14" y="67" class="detail">with their start times.</text><text x="14" y="90" class="badge">EXCERPTS</text></g><path d="M643 305H664" class="path"/>
-<g transform="translate(668,252)"><rect class="card" width="186" height="106" rx="12"/><text x="14" y="27" class="heading">Embed</text><text x="14" y="50" class="detail">Turn excerpts into</text><text x="14" y="67" class="detail">searchable vectors.</text><text x="14" y="90" class="badge">VECTORS</text></g><path d="M854 305H875" class="path"/>
-<g transform="translate(879,252)"><rect class="card" width="186" height="106" rx="12"/><text x="14" y="27" class="heading">Index</text><text x="14" y="50" class="detail">Store vectors, excerpt</text><text x="14" y="67" class="detail">and source metadata.</text><text x="14" y="90" class="badge">SERMON LIBRARY</text></g>
-  <text x="35" y="398" class="kicker">02   FIND THE RIGHT MOMENT   /   RAG RETRIEVAL LAYER</text>
-  <path d="M968 358V410" class="path"/>
-  <g transform="translate(35,415)"><rect class="card" width="300" height="71" rx="12"/><text x="16" y="30" class="heading">Ask a question</text><text x="16" y="52" class="detail">“What if they never apologize?”</text></g><path d="M335 451H355" class="path"/>
-<g transform="translate(358,415)"><rect class="card" width="300" height="71" rx="12"/><text x="16" y="30" class="heading">Embed the query</text><text x="16" y="52" class="detail">Use the same encoder as the sermon index.</text></g><path d="M658 451H678" class="path"/>
-<g transform="translate(681,415)"><rect fill="#eaf2e9" stroke="#aac5ae" width="384" height="71" rx="12"/><text x="16" y="30" class="heading">Retrieve matching passages</text><text x="16" y="52" class="detail">Sermon title + excerpt + timestamped source link</text></g>
-  <line x1="35" y1="517" x2="1065" y2="517" stroke="#d1ddd1"/>
-  <text x="35" y="543" class="detail"><tspan font-weight="700">Future option:</tspan> Draft a short answer grounded in the retrieved excerpts and cite the sermon time. Today, Echo displays the excerpts.</text>
+  <rect width="1240" height="684" fill="#fcfaf4"/>
+  <rect x="22" y="22" width="1196" height="640" rx="26" fill="none" stroke="#d5dbc8"/>
+  <g transform="translate(50 49)">
+    <circle cx="10" cy="10" r="10" fill="#6cc75b"/>
+    <path d="M9.6 15V9.4m0 1c-2.1 0-4.1-2-4.1-4.7 2.4 0 4.1 1.5 4.1 3.4m0 1c2.9 0 4.7-2 4.7-4.9-2.9 0-4.7 1.8-4.7 4.1" stroke="#35482e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="30" y="15" class="brand">BIBLIOS ECHO</text>
+  </g>
+  <text x="50" y="119" class="headline">Sermon system overview</text>
+  <text x="50" y="150" class="sub">How a church recording becomes a searchable moment.</text>
+
+  <rect x="50" y="182" width="1140" height="76" rx="14" fill="#eff3e7" stroke="#d5dbc8"/>
+  <circle cx="70" cy="205" r="4.5" fill="#6cc75b"/>
+  <text x="84" y="209" class="eyebrow">OPTIONAL YOUTUBE WATCHER</text>
+  <text x="70" y="233" class="body">YouTube supplies a video ID and watch link. Echo looks for the matching original recording supplied by the church.</text>
+
+  <rect x="50" y="274" width="28" height="24" rx="7" fill="#6cc75b"/>
+  <text x="57" y="290" class="meta">01</text>
+  <text x="91" y="290" class="eyebrow">BUILD THE LIBRARY</text>
+  <path d="M248 258V303" class="path" stroke-dasharray="3 4"/>
+  <g transform="translate(50 310)">
+      <rect class="card" width="212" height="129" rx="13"/>
+      <text x="16" y="31" class="step">Intake</text>
+      <text x="16" y="56" class="body">Staff uploads an original</text><text x="16" y="75" class="body">or Echo picks it up.</text>
+      <line x1="16" x2="196" y1="92" y2="92" stroke="#d5dbc8"/>
+      <text x="16" y="112" class="meta">RECORDING + DETAILS</text>
+    </g><path d="M266 375H279" class="path"/>
+<g transform="translate(282 310)">
+      <rect class="card" width="212" height="129" rx="13"/>
+      <text x="16" y="31" class="step">Transcribe</text>
+      <text x="16" y="56" class="body">FFmpeg prepares audio.</text><text x="16" y="75" class="body">Whisper timestamps speech.</text>
+      <line x1="16" x2="196" y1="92" y2="92" stroke="#d5dbc8"/>
+      <text x="16" y="112" class="meta">TIMED TRANSCRIPT</text>
+    </g><path d="M498 375H511" class="path"/>
+<g transform="translate(514 310)">
+      <rect class="card" width="212" height="129" rx="13"/>
+      <text x="16" y="31" class="step">Chunk</text>
+      <text x="16" y="56" class="body">Split the transcript into</text><text x="16" y="75" class="body">short, timed passages.</text>
+      <line x1="16" x2="196" y1="92" y2="92" stroke="#d5dbc8"/>
+      <text x="16" y="112" class="meta">EXCERPTS</text>
+    </g><path d="M730 375H743" class="path"/>
+<g transform="translate(746 310)">
+      <rect class="card" width="212" height="129" rx="13"/>
+      <text x="16" y="31" class="step">Embed</text>
+      <text x="16" y="56" class="body">Turn each passage into</text><text x="16" y="75" class="body">a searchable vector.</text>
+      <line x1="16" x2="196" y1="92" y2="92" stroke="#d5dbc8"/>
+      <text x="16" y="112" class="meta">VECTORS</text>
+    </g><path d="M962 375H975" class="path"/>
+<g transform="translate(978 310)">
+      <rect class="card" width="212" height="129" rx="13"/>
+      <text x="16" y="31" class="step">Index</text>
+      <text x="16" y="56" class="body">Store vectors, passages,</text><text x="16" y="75" class="body">and source details.</text>
+      <line x1="16" x2="196" y1="92" y2="92" stroke="#d5dbc8"/>
+      <text x="16" y="112" class="meta">SEARCHABLE LIBRARY</text>
+    </g>
+
+  <rect x="50" y="462" width="28" height="24" rx="7" fill="#6cc75b"/>
+  <text x="57" y="478" class="meta">02</text>
+  <text x="91" y="478" class="eyebrow">FIND THE RIGHT MOMENT</text>
+  <path d="M1084 443V489" class="path"/>
+  <g transform="translate(50 496)">
+    <rect width="344" height="85" rx="13" class="card"/>
+    <text x="16" y="32" class="step">Ask a question</text><text x="16" y="60" class="body">“What if they never apologize?”</text></g>
+    <path d="M398 539H415" class="path"/>
+<g transform="translate(418 496)">
+    <rect width="344" height="85" rx="13" class="card"/>
+    <text x="16" y="32" class="step">Embed the query</text><text x="16" y="60" class="body">Use the same encoder as the sermon index.</text></g>
+    <path d="M766 539H783" class="path"/>
+<g transform="translate(786 496)">
+    <rect width="404" height="85" rx="13" fill="#eff3e7" stroke="#c1cdb4"/>
+    <text x="16" y="32" class="step">Retrieve matching passages</text><text x="16" y="60" class="body">Sermon title, excerpt and timestamped link, if available.</text></g>
+
+  <line x1="50" y1="606" x2="1190" y2="606" stroke="#d5dbc8"/>
+  <text x="50" y="634" class="body"><tspan font-weight="700">RAG retrieval:</tspan> Echo shows the matching passages today. A generated answer with citations would be a separate step.</text>
 </svg>

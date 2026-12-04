@@ -10,7 +10,7 @@ A sermon might be titled *Week Four*, but what stayed with you was a point about
 
 ## Screenshots
 
-The search homepage takes its visual cues from [Biblios Bible](https://www.bibliosbible.com/), with a green and cream palette and sans-serif type. Staff Studio keeps the [2819-inspired monochrome treatment](https://2819church.org/visit). Both screenshots are from the running prototype with fictional content, not an official church integration.
+The search homepage, Staff Studio, and system overview share the green-and-cream palette and sans-serif typography of [Biblios Bible](https://www.bibliosbible.com/). The screenshots show the running prototype with fictional content, not an official church integration.
 
 | Sermon search | Staff Studio |
 | --- | --- |
