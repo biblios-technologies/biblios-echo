@@ -2,7 +2,11 @@
 
 **Find the part of a sermon you remember, even when you can't remember its title.**
 
-A sermon might be titled *Week Four*, but what stayed with you was a point about forgiving someone who never apologized. On YouTube, that idea may not be visible in the title or description. Echo searches the words spoken inside a church's sermon library, shows a matching excerpt, and lets listeners jump to the moment in the recording when a source link is available.
+## Why Echo exists
+
+After Sunday, it’s easy to let a sermon stay in the archive. When you do want to go back, you might remember something the pastor said but not the name of the message. A sermon might be titled *Week Four*, while what stayed with you was a point about forgiving someone who never apologized. Searching YouTube for that phrase may not surface the right sermon, especially when the words you remember aren’t in the title or description.
+
+Echo makes it easier for members to revisit what their church has taught. Search a phrase you heard, a Scripture reference, or a question you’re wrestling with. Echo searches the words spoken inside the church’s sermon library and shows the most relevant excerpts. When a recording is linked, you can jump straight to the moment. Rather than answering for the pastor, Echo helps you find where they addressed your question and hear it in context.
 
 **2819 Echo** is the sample search page for **Biblios Echo**. The visible title and church name are configurable; the 2819 example uses fictional sermon material and is not an official 2819 Church integration.
 
